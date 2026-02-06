@@ -1,0 +1,52 @@
+<article
+    class="bg-white rounded-md overflow-hidden shadow-card hover:shadow-lg transition-shadow duration-300 h-full flex flex-col group cursor-pointer">
+    <!-- Image (16:9 Aspect Ratio) -->
+    <div class="w-full aspect-video overflow-hidden relative">
+        <img [src]="image" [alt]="imageAlt || title"
+            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+            loading="lazy" />
+    </div>
+
+    <!-- Content -->
+    <div class="p-6 flex flex-col flex-grow">
+        <!-- Metadata Row: Date with Outline Icon -->
+        <div class="flex items-center gap-2 mb-3 text-sm text-text-meta-gray">
+            <!-- Outline Calendar Icon (20x20) -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="text-text-meta-gray">
+                <path
+                    d="M19 4H5C3.89543 4 3 4.89543 3 6V20C3 21.1046 3.89543 22 5 22H19C20.1046 22 21 21.1046 21 20V6C21 4.89543 20.1046 4 19 4Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M16 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M8 2V6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <time [attr.datetime]="date" class="font-normal">{{ date }}</time>
+        </div>
+
+        <!-- Title -->
+        <h3 class="text-[20px] font-bold text-text-black mb-3 line-clamp-2 leading-tight">
+            {{ title }}
+        </h3>
+
+        <!-- Description -->
+        <p class="text-text-dark-gray text-base leading-relaxed line-clamp-3 mb-4 flex-grow font-normal">
+            {{ description }}
+        </p>
+
+        <!-- Footer link -->
+        <div class="mt-auto">
+            <span class="text-riu-red text-sm font-bold group-hover:underline inline-flex items-center">
+                Leer artículo
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                        clip-rule="evenodd" />
+                </svg>
+            </span>
+        </div>
+    </div>
+</article>

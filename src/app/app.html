@@ -1,0 +1,64 @@
+<main class="min-h-screen bg-white font-sans text-text-black">
+  <!-- Container: Max 1200px content, centered -->
+  <div class="max-w-[1240px] mx-auto px-5 md:px-8 lg:px-0 py-12 md:py-20 lg:py-24">
+
+    <!-- Hero Section -->
+    <section class="mb-20" aria-labelledby="featured-heading">
+      <h1 id="featured-heading" class="sr-only">Artículo destacado</h1>
+      <app-featured-card [image]="featuredArticle.image" [title]="featuredArticle.title"
+        [description]="featuredArticle.description" [buttonText]="featuredArticle.buttonText">
+      </app-featured-card>
+    </section>
+
+    <!-- News Section -->
+    <section class="mb-20" aria-labelledby="news-heading">
+      <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
+        <h2 id="news-heading"
+          class="text-[30px] leading-[32px] lg:text-[48px] lg:leading-[58px] font-bold text-text-black">
+          Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et.
+        </h2>
+        <a href="#" class="text-riu-red font-bold text-sm hover:underline">Ver todas</a>
+      </div>
+      <!-- List on Mobile, 2 Col Tablet, 3 Col Desktop -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-8 md:gap-x-8">
+        @for (article of newsArticles; track article.title) {
+        <app-article-card [image]="article.image" [date]="article.date" [title]="article.title"
+          [description]="article.description">
+        </app-article-card>
+        }
+      </div>
+    </section>
+
+    <!-- Special Section (Carousel) -->
+    <section class="mb-20" aria-labelledby="special-heading">
+      <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
+        <h2 id="special-heading"
+          class="text-[30px] leading-[32px] lg:text-[48px] lg:leading-[58px] font-bold text-text-black">
+          Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et.
+        </h2>
+      </div>
+
+      <!-- CAROUSEL Container for Mobile/Tablet (< lg) -->
+      <!-- 1.2 items visible on mobile (min-w-[85%]) -->
+      <div
+        class="lg:hidden flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory -mx-5 px-5 md:-mx-8 md:px-8 scrollbar-hide">
+        @for (special of specialArticles; track special.title) {
+        <div class="min-w-[85%] md:min-w-[45%] snap-center h-full">
+          <app-overlay-card [image]="special.image" [title]="special.title" [description]="special.description">
+          </app-overlay-card>
+        </div>
+        }
+      </div>
+
+      <!-- GRID Container for Desktop (>= lg) -->
+      <!-- FIXED: 3 Columns on Desktop to match Figma visual (not 4) -->
+      <div class="hidden lg:grid lg:grid-cols-3 gap-6">
+        @for (special of specialArticles; track special.title) {
+        <app-overlay-card [image]="special.image" [title]="special.title" [description]="special.description">
+        </app-overlay-card>
+        }
+      </div>
+    </section>
+
+  </div>
+</main>
