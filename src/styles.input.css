@@ -1,9 +1,40 @@
 @import "tailwindcss";
 
-@layer theme {
-  :root {
-    --font-sans: 'Inter', sans-serif;
-  }
+@theme {
+  /* Colors - Surgical Figma Match */
+  --color-riu-red: #E4002B;
+  /* Brighter red from Figma */
+  --color-text-black: #1C274C;
+  /* Dark Midnight Blue (used for tags, links, titles) */
+  --color-text-dark-gray: #4A4A4A;
+  --color-text-meta-gray: #757575;
+  --color-text-body-gray: #4B5563;
+
+  /* Font */
+  --font-sans: 'Inter', sans-serif;
+
+  /* Spacing overrides & additions */
+  --spacing-16: 4rem;
+  /* 64px */
+  --spacing-20: 5rem;
+  /* 80px */
+  --spacing-24: 6rem;
+  /* 96px */
+  --spacing-30: 7.5rem;
+  /* 120px */
+
+  /* Border Radius */
+  --radius-card: 16px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-hero: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Breakpoints - EXACT Figma matches */
+  --breakpoint-sm: 460px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1875px;
 }
 
 @layer utilities {

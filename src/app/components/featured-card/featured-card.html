@@ -1,28 +1,38 @@
-<article class="flex flex-col lg:flex-row w-full bg-white overflow-hidden">
-    <!-- Image Section (Desktop: 60%, Mobile: 100%) -->
-    <div class="w-full lg:w-[60%] h-[300px] lg:h-[450px] relative order-1 lg:order-1">
+<!-- Hero Card Component - Matches Figma specs exactly -->
+<article class="w-full bg-white rounded-card shadow-hero overflow-hidden flex flex-col xl:flex-row">
+    <!-- Image Section -->
+    <!-- Mobile/Tablet: Full width, stacked on top -->
+    <!-- Desktop (XL 1875px+): 60% width, left side -->
+    <!-- NOTE: User requested strict adherence to endpoints. Desktop is 1875px. Tablet is 768px (Vertical). -->
+    <!-- We will use xl: for Desktop Horizontal layout. -->
+    <div class="w-full xl:w-[60%] h-[300px] md:h-[450px] relative">
         <img [src]="image" [alt]="imageAlt || title" class="w-full h-full object-cover" loading="lazy" />
     </div>
 
-    <!-- Content Section (Desktop: 40%, Mobile: 100%) -->
-    <div class="w-full lg:w-[40%] p-6 lg:p-12 flex flex-col justify-center bg-white order-2 lg:order-2">
-        <div class="mb-4">
-            <span class="inline-block text-riu-red text-sm font-bold uppercase tracking-wider mb-2">
-                Artículo destacado
-            </span>
-            <h2 class="text-3xl lg:text-[48px] font-bold text-text-black leading-[1.1] mb-4">
-                Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et.
-            </h2>
-        </div>
-        <p class="text-text-dark-gray text-base lg:text-lg mb-8 leading-normal font-normal">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna.
-            Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris.
+    <!-- Content Section -->
+    <!-- Mobile/Tablet: Full width, stacked below image, padding 20px/48px -->
+    <!-- Desktop (XL): 40% width, right side, padding 96px -->
+    <div class="w-full xl:w-[40%] p-5 md:p-12 xl:p-24 flex flex-col justify-center bg-white">
+        <!-- Tag: Figma uses Dark Blue #1C274C, text "Lorem ipsum dolor sit amet" -->
+        <span class="inline-block text-text-black text-xs md:text-sm font-bold uppercase tracking-wider mb-3 md:mb-4">
+            Lorem ipsum dolor sit amet
+        </span>
+
+        <!-- Title -->
+        <h2 class="text-2xl md:text-3xl lg:text-[48px] font-bold text-text-black leading-tight mb-3 md:mb-4">
+            {{title}}
+        </h2>
+
+        <!-- Description -->
+        <p class="text-text-body-gray text-sm md:text-base lg:text-lg mb-6 md:mb-8 leading-relaxed">
+            {{description}}
         </p>
-        <div class="mt-auto relative inline-block">
-            <!-- FIXED: Red Button with 0px radius (square) -->
+
+        <!-- Button: Text "Lorem ipsum", Color #E4002B -->
+        <div class="mt-auto">
             <button
-                class="inline-flex items-center justify-center px-8 py-4 bg-riu-red hover:bg-[#c40510] text-white text-base font-bold rounded-none transition-colors duration-200"
-                aria-label="Lorem ipsum action">
+                class="inline-flex items-center justify-center px-6 py-3 md:px-8 md:py-4 bg-riu-red hover:bg-[#c00024] text-white text-sm md:text-base font-bold rounded-sm transition-colors duration-200"
+                aria-label="Lorem ipsum">
                 Lorem ipsum
             </button>
         </div>

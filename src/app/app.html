@@ -1,9 +1,13 @@
 <main class="min-h-screen bg-white font-sans text-text-black">
-  <!-- Container: Max 1200px content, centered -->
-  <div class="max-w-[1240px] mx-auto px-5 md:px-8 lg:px-0 py-12 md:py-20 lg:py-24">
+  <!-- Container with exact Figma padding per breakpoint -->
+  <!-- Mobile (sm): py-8 (32px), px-5 (20px) -->
+  <!-- Tablet (md): py-12 (48px), px-8 (32px) -->
+  <!-- Desktop (lg): py-24 (96px), px-8 (32px) -->
+  <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-8 md:py-12 lg:py-24">
 
     <!-- Hero Section -->
-    <section class="mb-20" aria-labelledby="featured-heading">
+    <!-- Margin-bottom per Figma specs -->
+    <section class="mb-12 md:mb-16 lg:mb-20" aria-labelledby="featured-heading">
       <h1 id="featured-heading" class="sr-only">Artículo destacado</h1>
       <app-featured-card [image]="featuredArticle.image" [title]="featuredArticle.title"
         [description]="featuredArticle.description" [buttonText]="featuredArticle.buttonText">
@@ -11,16 +15,27 @@
     </section>
 
     <!-- News Section -->
-    <section class="mb-20" aria-labelledby="news-heading">
+    <!-- Margin-bottom per Figma specs -->
+    <section class="mb-12 md:mb-16 lg:mb-20" aria-labelledby="news-heading">
       <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
         <h2 id="news-heading"
           class="text-[30px] leading-[32px] lg:text-[48px] lg:leading-[58px] font-bold text-text-black">
           Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et.
         </h2>
-        <a href="#" class="text-riu-red font-bold text-sm hover:underline">Ver todas</a>
+        <div class="flex items-center gap-4">
+          <button aria-label="Buscar" class="text-text-meta-gray hover:text-riu-red transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </button>
+          <a href="#" class="text-riu-red font-bold text-sm hover:underline whitespace-nowrap">Ver todas</a>
+        </div>
       </div>
-      <!-- List on Mobile, 2 Col Tablet, 3 Col Desktop -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-8 md:gap-x-8">
+      <!-- Grid with exact Figma gaps: 16px (mobile), 24px (tablet), 32px (desktop) -->
+      <!-- gap-4 = 16px, gap-6 = 24px, gap-8 = 32px -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
         @for (article of newsArticles; track article.title) {
         <app-article-card [image]="article.image" [date]="article.date" [title]="article.title"
           [description]="article.description">
@@ -30,7 +45,8 @@
     </section>
 
     <!-- Special Section (Carousel) -->
-    <section class="mb-20" aria-labelledby="special-heading">
+    <!-- Margin-bottom per Figma specs -->
+    <section class="mb-12 md:mb-16 lg:mb-20" aria-labelledby="special-heading">
       <div class="flex items-center justify-between mb-8 border-b border-gray-100 pb-4">
         <h2 id="special-heading"
           class="text-[30px] leading-[32px] lg:text-[48px] lg:leading-[58px] font-bold text-text-black">
@@ -51,8 +67,8 @@
       </div>
 
       <!-- GRID Container for Desktop (>= lg) -->
-      <!-- FIXED: 3 Columns on Desktop to match Figma visual (not 4) -->
-      <div class="hidden lg:grid lg:grid-cols-3 gap-6">
+      <!-- 4 Columns with gap-8 (32px) to match Figma exactly -->
+      <div class="hidden lg:grid lg:grid-cols-4 gap-8">
         @for (special of specialArticles; track special.title) {
         <app-overlay-card [image]="special.image" [title]="special.title" [description]="special.description">
         </app-overlay-card>
